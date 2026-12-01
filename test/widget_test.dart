@@ -1,30 +1,28 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:tito_done/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('Add, toggle and delete a todo', (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('All ToDos'), findsOneWidget);
+    expect(find.text('Buy milk'), findsNothing);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    await tester.enterText(find.byType(TextField).last, 'Buy milk');
+    await tester.tap(find.text('+'));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Buy milk'), findsOneWidget);
+
+    await tester.tap(find.text('Buy milk'));
+    await tester.pump();
+    expect(find.byIcon(Icons.check_box), findsWidgets);
+
+    await tester.enterText(find.byType(TextField).first, 'milk');
+    await tester.pump();
+    expect(find.text('Buy milk'), findsOneWidget);
+    expect(find.text('This App'), findsNothing);
   });
 }

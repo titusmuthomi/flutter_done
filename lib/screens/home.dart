@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
-import 'package:flutter/src/widgets/placeholder.dart';
 import 'package:tito_done/constants/colors.dart';
 import 'package:tito_done/widgets/todo_item.dart';
 
@@ -17,29 +15,25 @@ class _HomeState extends State<Home> {
   final todosList = ToDo.todoList();
   final _addToDoController = TextEditingController();
 
-  List<ToDo> _foundToDo = [];
+  String _query = '';
 
   @override
-  void initState() {
-    _foundToDo = todosList;
-    super.initState();
+  void dispose() {
+    _addToDoController.dispose();
+    super.dispose();
+  }
+
+  List<ToDo> get _foundToDo {
+    if (_query.isEmpty) return todosList;
+    final q = _query.toLowerCase();
+    return todosList
+        .where((item) => (item.todoText ?? '').toLowerCase().contains(q))
+        .toList();
   }
 
   void _runFilter(String enteredKeyWord) {
-    List<ToDo> results = [];
-    if (enteredKeyWord.isEmpty) {
-      results = todosList;
-    } else {
-      //search functionality
-      results = todosList
-          .where((item) => item.todoText!
-              .toLowerCase()
-              .contains(enteredKeyWord.toLowerCase()))
-          .toList();
-    }
-
     setState(() {
-      _foundToDo = results;
+      _query = enteredKeyWord;
     });
   }
 
@@ -56,6 +50,8 @@ class _HomeState extends State<Home> {
   }
 
   void _addToDoItem(String toDo) {
+    toDo = toDo.trim();
+    if (toDo.isEmpty) return;
     setState(() {
       todosList.add(ToDo(
           id: DateTime.now().microsecondsSinceEpoch.toString(),
@@ -77,6 +73,7 @@ class _HomeState extends State<Home> {
                   searchBox(),
                   Expanded(
                     child: ListView(
+                      padding: const EdgeInsets.only(bottom: 90),
                       children: [
                         Container(
                           margin: const EdgeInsets.only(top: 50, bottom: 20),
@@ -120,6 +117,7 @@ class _HomeState extends State<Home> {
                     ),
                     child: TextField(
                       controller: _addToDoController,
+                      onSubmitted: _addToDoItem,
                       decoration: const InputDecoration(
                           hintText: 'Add a New ToDo Item',
                           border: InputBorder.none),
@@ -162,7 +160,7 @@ class _HomeState extends State<Home> {
             color: tdBlack,
             size: 30,
           ),
-          Container(
+          SizedBox(
             height: 40,
             width: 40,
             child: ClipRRect(

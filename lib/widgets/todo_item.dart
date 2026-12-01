@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
-import 'package:flutter/src/widgets/placeholder.dart';
 import 'package:tito_done/constants/colors.dart';
 import 'package:tito_done/model/todo.dart';
 
 class ToDoItem extends StatelessWidget {
-  final onToDoChanged;
-  final onDeleteItem;
+  final void Function(ToDo todo) onToDoChanged;
+  final void Function(String id) onDeleteItem;
   final ToDo todo;
-  ToDoItem(
+  const ToDoItem(
       {super.key,
       required this.todo,
       required this.onDeleteItem,
@@ -16,8 +14,7 @@ class ToDoItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-        child: ListTile(
+    return ListTile(
       onTap: () {
         onToDoChanged(todo);
       },
@@ -47,13 +44,13 @@ class ToDoItem extends StatelessWidget {
           child: IconButton(
             iconSize: 18,
             onPressed: () {
-              onDeleteItem(todo.id);
+              onDeleteItem(todo.id!);
             },
             icon: const Icon(
               Icons.delete,
               color: Colors.white,
             ),
           )),
-    ));
+    );
   }
 }
