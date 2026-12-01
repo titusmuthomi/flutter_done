@@ -32,6 +32,20 @@ assets/images/               Image assets (declared in pubspec.yaml)
 test/                        Model, storage and widget tests
 ```
 
+## Known limitations
+
+- Android release builds are signed with the debug key and the application ID
+  is the template default `com.example.tito_done`. A real signing key and ID
+  belong to whoever publishes the app, so they cannot be supplied here.
+- Data is stored locally only (no sync or accounts); list order is
+  newest first and there is no manual reordering.
+- `linux/flutter/CMakeLists.txt` and `windows/flutter/CMakeLists.txt` contain
+  a TODO comment owned by the Flutter tool, which regenerates those files.
+- `pubspec.lock` predates the `shared_preferences` dependency until
+  `flutter pub get` is run.
+- The code was written without a Flutter SDK available, so run
+  `flutter analyze` and `flutter test` before relying on it.
+
 ## Getting started
 
 Requires the Flutter SDK (Dart >= 2.19.2 < 3.0.0).
