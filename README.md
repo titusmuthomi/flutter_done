@@ -34,9 +34,9 @@ test/                        Model, storage and widget tests
 
 ## Known limitations
 
-- Android release builds are signed with the debug key and the application ID
-  is the template default `com.example.tito_done`. A real signing key and ID
-  belong to whoever publishes the app, so they cannot be supplied here.
+- Android release builds are signed with the debug key. Publishing needs
+  the owner's own keystore and signing config, which cannot be supplied here.
+  The application/bundle ID is `com.titusmuthomi.titodone` on every platform.
 - Data is stored locally only (no sync or accounts); list order is
   newest first and there is no manual reordering.
 - `linux/flutter/CMakeLists.txt` and `windows/flutter/CMakeLists.txt` contain

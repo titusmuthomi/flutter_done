@@ -43,8 +43,8 @@ android {
     }
 
     defaultConfig {
-        // Application ID is the Flutter template default; change it before publishing (see README, Known limitations).
-        applicationId "com.example.tito_done"
+        // Application ID shared by the Android, iOS, macOS and Linux builds.
+        applicationId "com.titusmuthomi.titodone"
         // You can update the following values to match your application needs.
         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
         minSdkVersion flutter.minSdkVersion
