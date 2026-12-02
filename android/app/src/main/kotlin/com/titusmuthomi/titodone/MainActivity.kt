@@ -1,4 +1,4 @@
-package com.example.tito_done
+package com.titusmuthomi.titodone
 
 import io.flutter.embedding.android.FlutterActivity
 
